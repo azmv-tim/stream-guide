@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Руководство юного стримера</title>
+<meta name="description" content="Стриминг PUBG Mobile с iPhone: план от первого стрима до донатов.">
+<meta name="theme-color" content="#7a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Стрим-гайд">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Forum&display=swap" rel="stylesheet">
+<style>
+  /* ===== base = phone ===== */
+  :root{
+    --red:#a3111a; --red-deep:#6e070c; --red-dark:#4a0407; --ink:#3d0a0c; --ink-soft:#7a4440;
+    --gold:#f5d68c; --gold-ink:#9a6b12; --white:#fff; --paper:#fffaf0; --line:#ead9c3;
+    --script:"Great Vibes",cursive; --serif:"Forum",Georgia,serif;
+    --gutter:12px; --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+  body{margin:0;min-height:100dvh;color:var(--white);font-family:var(--serif);font-size:18px;line-height:1.5;
+       background:radial-gradient(ellipse 120% 80% at 50% 30%,#b0141d 0%,var(--red) 35%,var(--red-deep) 100%) fixed,var(--red-deep);
+       overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  button,input,textarea{font:inherit;color:inherit}
+  a{color:inherit}
+
+  .branches-top,.branches-bottom{position:relative;pointer-events:none;height:120px;background:url(img/bg.jpg) repeat-x;background-size:auto 600px}
+  .branches-top{background-position:center top;margin-bottom:-40px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .branches-bottom{background-position:center bottom;margin-top:-10px;height:calc(110px + var(--safe-b));-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+
+  .wrap{position:relative;max-width:820px;margin:0 auto;padding:0 var(--gutter)}
+
+  header{text-align:center;padding:30px 8px 0}
+  .kicker{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:var(--script);font-weight:400;font-size:60px;line-height:1;margin:6px 0 0;text-shadow:0 2px 18px rgba(60,0,0,.45)}
+  .sub{font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 0}
+  .for{font-family:var(--script);font-size:30px;color:var(--gold);margin-top:6px}
+
+  /* sticky section chips */
+  .nav{position:sticky;top:0;z-index:10;margin:22px calc(-1 * var(--gutter)) 0;padding:8px var(--gutter);
+       background:rgba(110,7,12,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+       border-bottom:1px solid rgba(245,214,140,.3);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;
+         border:1px solid rgba(245,214,140,.45);text-decoration:none;font-size:15px;letter-spacing:.04em;white-space:nowrap}
+  .nav a b{font-weight:400;color:var(--gold)}
+  .nav a.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  .nav a.on b{color:var(--ink)}
+
+  /* paper cards */
+  .paper{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 16px;box-shadow:0 12px 30px rgba(40,0,0,.35)}
+  .intro{margin-top:18px}
+  .sec{margin-top:34px}
+  .sec-head{display:flex;align-items:baseline;justify-content:center;gap:10px;text-align:center;margin:0 0 12px;padding:0 6px}
+  .sec-num{font-size:40px;line-height:1;color:var(--gold)}
+  .sec h2{font-family:var(--script);font-weight:400;font-size:42px;line-height:1.05;margin:0;text-shadow:0 2px 12px rgba(60,0,0,.4)}
+  h3{font-weight:400;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:26px 0 10px;
+     padding-top:16px;border-top:1px solid var(--line)}
+  .paper > h3:first-child{margin-top:0;padding-top:0;border-top:0}
+  p{margin:0 0 12px}
+  .paper a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:2px;word-break:break-word}
+  strong{font-weight:400;color:var(--red);}
+  .paper strong{color:#8f0d14;background:linear-gradient(transparent 62%,rgba(245,214,140,.55) 62%)}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin:6px 0}
+  li::marker{color:var(--red)}
+  .pill{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;border-radius:999px;padding:1px 8px;
+        border:1px solid currentColor;vertical-align:1px;white-space:normal}
+  .pill-a{color:#6a5a2a}
+  .pill-c{color:#b0141d}
+
+  .toc{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+  .toc a{display:flex;gap:12px;align-items:center;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);
+         text-decoration:none;color:var(--ink);background:#fff}
+  .toc .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--gold);display:grid;place-items:center;font-size:16px}
+
+  /* tables → cards on the phone */
+  .tbl{margin:6px 0 16px}
+  .tbl table{width:100%;border-collapse:collapse}
+  .tbl thead{display:none}
+  .tbl tr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .tbl td{display:block;padding:3px 0;font-size:16px}
+  .tbl td::before{content:attr(data-label);display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .tbl td.lead{font-size:18px;padding-bottom:6px;border-bottom:1px dashed var(--line);margin-bottom:4px}
+  .tbl td.lead::before{display:none}
+  .tbl td[data-empty]{display:none}
+  .tbl td p{margin:0}
+  textarea,input[type=text]{width:100%;border:1px solid #dcc6ad;border-radius:10px;background:var(--paper);padding:10px 12px;font-size:17px;color:var(--ink);resize:vertical}
+  textarea:focus,input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold-ink)}
+  .quiz-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 12px}
+  .saved{font-size:14px;color:var(--ink-soft)}
+  .btn{min-height:46px;border:0;border-radius:999px;padding:10px 20px;background:var(--red);color:#fff;font-size:16px;letter-spacing:.04em;cursor:pointer}
+
+  /* checklists */
+  ul.checklist{list-style:none;padding:0}
+  .checklist li{margin:0;border-bottom:1px solid var(--line)}
+  .checklist label{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;cursor:pointer;min-height:46px}
+  .checklist input{flex:none;appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:1px 0 0;border:1.5px solid var(--red);border-radius:7px;background:#fff;display:grid;place-items:center;cursor:pointer}
+  .checklist input:checked{background:var(--red)}
+  .checklist input:checked::after{content:"✓";color:var(--gold);font-size:16px;line-height:1}
+  .checklist input:checked + span{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(163,17,26,.4)}
+  .linkbtn{background:none;border:0;color:var(--ink-soft);text-decoration:underline;cursor:pointer;font-size:14px;padding:8px 0;margin-bottom:8px}
+
+  footer{text-align:center;margin-top:34px}
+  footer .bye{font-family:var(--script);font-size:40px;margin:0}
+  footer .small{font-size:14px;color:rgba(255,255,255,.7);margin-top:4px}
+  .top{position:fixed;right:14px;bottom:calc(16px + var(--safe-b));z-index:11;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);
+       background:rgba(74,4,7,.85);color:var(--gold);font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:.25s}
+  .top.show{opacity:1;pointer-events:auto}
+  .toast{position:fixed;left:50%;bottom:calc(20px + var(--safe-b));transform:translate(-50%,40px);opacity:0;background:var(--red-dark);
+         border:1px solid var(--gold);padding:12px 20px;border-radius:999px;z-index:20;transition:.3s;font-size:16px;width:max-content;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  /* ===== tablet+ ===== */
+  @media (min-width:700px){
+    :root{--gutter:24px}
+    body{font-size:19px}
+    .branches-top,.branches-bottom{height:190px;background-size:auto 950px}
+    .branches-top{margin-bottom:-60px}
+    h1{font-size:104px} .sub{font-size:20px} .for{font-size:40px}
+    .nav{margin:26px 0 0;border-radius:999px;border:1px solid rgba(245,214,140,.3);top:10px;justify-content:flex-start}
+    .paper{padding:28px 34px}
+    .sec h2{font-size:58px} .sec-num{font-size:52px}
+    .toc{grid-template-columns:1fr 1fr}
+    .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+    .tbl thead{display:table-header-group}
+    .tbl tr{display:table-row;border:0;border-radius:0;padding:0;margin:0;background:none}
+    .tbl th{text-align:left;font-weight:400;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;border-bottom:1px solid var(--line);background:#fbf3e6;vertical-align:bottom}
+    .tbl td{display:table-cell;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+    .tbl tr:last-child td{border-bottom:0}
+    .tbl td::before{display:none}
+    .tbl td.lead{font-size:16px;border-bottom:1px solid var(--line);margin:0}
+    .tbl td[data-empty]{display:table-cell}
+    .tbl.quiz td.lead{width:46%}
+    html{scroll-padding-top:80px}
+    /* very wide tables stay as cards, two per row */
+    .tbl.wide{overflow:visible;border:0;background:none}
+    .tbl.wide thead{display:none}
+    .tbl.wide tbody{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .tbl.wide tr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+    .tbl.wide td{display:block;border:0;padding:3px 0}
+    .tbl.wide td::before{display:block}
+    .tbl.wide td.lead{font-size:19px;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:4px}
+    .tbl.wide td.lead::before{display:none}
+  }
+  @media (min-width:1000px){
+    .branches-top,.branches-bottom{height:240px;background-size:auto 1200px}
+    .branches-top{margin-bottom:-80px}
+  }
+  @media (hover:hover){ .nav a:hover{border-color:var(--gold)} .toc a:hover{border-color:var(--red)} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  @media print{
+    body{background:#fff;color:#000} .branches-top,.branches-bottom,.nav,.top{display:none}
+    .paper{box-shadow:none} .sec h2,h1,.for{color:#8f0d14;text-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="branches-top" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <div class="kicker">PUBG Mobile · стрим с iPhone</div>
+    <h1>Руководство</h1>
+    <p class="sub">юного стримера</p>
+    <div class="for">для любимой жены</div>
+  </header>
+
+  <nav class="nav" aria-label="Разделы"><a href="#s1" data-nav="s1"><b>1</b>Стиль</a><a href="#s2" data-nav="s2"><b>2</b>Платформа</a><a href="#s3" data-nav="s3"><b>3</b>Деньги</a><a href="#s4" data-nav="s4"><b>4</b>Первый стрим</a><a href="#s5" data-nav="s5"><b>5</b>Фазы</a><a href="#s6" data-nav="s6"><b>6</b>Апгрейды</a><a href="#s7" data-nav="s7"><b>7</b>Рост</a><a href="#s8" data-nav="s8"><b>8</b>Безопасность</a><a href="#s9" data-nav="s9"><b>9</b>Шпаргалка</a><a href="#ssrc" data-nav="ssrc">Источники</a></nav>
+
+  <div class="paper intro">
+<p>Зарина, это твой план: от первого стрима с телефона до канала, который растёт и приносит донаты. Начинаешь с нуля сумов: iPhone 15 Pro Max и наушники, которые у тебя уже есть.</p>
+<p>Как читать:</p>
+<ul><li><strong>Сначала раздел 1.</strong> Там короткая анкета о тебе. Твои ответы важнее любых моих предположений, и план под них подстроится.</li><li><strong>Разделы 2–4</strong> — что сделать до первого стрима: платформа, деньги, настройка телефона.</li><li><strong>Раздел 5</strong> — план по фазам. Фазы 1–2 расписаны подробно, дальше набросок, который мы поправим по твоим реальным цифрам.</li><li><strong>Раздел 9</strong> — шпаргалка. Её можно держать открытой перед каждым эфиром.</li></ul>
+<p>Честно о главном: два факта на декабрь 2026 сильно влияют на план. Монетизация YouTube (реклама, Super Chat, спонсорство) в Узбекистане пока недоступна, а TikTok в стране заблокирован с 2021 года. Поэтому на старте основной заработок — прямые донаты через сервисы, которые работают с картами Uzcard и Humo. Подробности и источники в разделах 2–3.</p>
+<p>Всё, что меняется со временем (правила платформ, комиссии, налоги, цены), я проверял по источникам на 4 декабря 2026 года. Ссылки в конце документа. Где подтвердить не удалось, так и написано, и есть подсказка, как проверить самой.</p>
+<p><strong>Обозначения:</strong> <em><span class="pill pill-a">допущение</span></em> — моё предположение без жёстких данных; <em><span class="pill pill-c">проверь</span></em> — факт не подтверждён, проверь перед тем, как на него опираться.</p>
+    <h3>Разделы</h3>
+    <ol class="toc"><li><a href="#s1"><span class="n">1</span><span>Найди свой стиль</span></a></li><li><a href="#s2"><span class="n">2</span><span>Выбор платформы</span></a></li><li><a href="#s3"><span class="n">3</span><span>Как получать деньги из Узбекистана</span></a></li><li><a href="#s4"><span class="n">4</span><span>Первый стрим за 0 сумов</span></a></li><li><a href="#s5"><span class="n">5</span><span>Дорожная карта по фазам</span></a></li><li><a href="#s6"><span class="n">6</span><span>Лестница апгрейдов</span></a></li><li><a href="#s7"><span class="n">7</span><span>Рост</span></a></li><li><a href="#s8"><span class="n">8</span><span>Безопасность и силы</span></a></li><li><a href="#s9"><span class="n">9</span><span>Шпаргалка</span></a></li><li><a href="#ssrc"><span class="n">★</span><span>Источники и что не подтверждено</span></a></li></ol>
+  </div>
+
+<section class="sec" id="s1"><div class="sec-head"><span class="sec-num">1</span><h2>Найди свой стиль</h2></div><div class="paper">
+<p>Стиль важнее железа: зрители возвращаются к человеку, а не к картинке. Заполни анкету честно, за 10 минут. Правильных ответов нет.</p>
+<h3>Анкета</h3>
+<div class="tbl quiz"><table><thead><tr><th>Вопрос</th><th>Твой ответ</th></tr></thead><tbody><tr><td data-label="Вопрос" class="lead">Как ты играешь? (новичок / средне / сильно: K/D, ранг, сколько лет)</td><td data-label="Твой ответ"><textarea rows="2" data-store="quiz-0" aria-label="Как ты играешь? (новичок / средне / сильно: K/D, ранг, сколько лет)" placeholder="Твой ответ…"></textarea></td></tr><tr><td data-label="Вопрос" class="lead">Любимые режимы (классика, TDM, Payload, Metro Royale, кастомки)</td><td data-label="Твой ответ"><textarea rows="2" data-store="quiz-1" aria-label="Любимые режимы (классика, TDM, Payload, Metro Royale, кастомки)" placeholder="Твой ответ…"></textarea></td></tr><tr><td data-label="Вопрос" class="lead">Ты больше болтаешь во время игры или молча концентрируешься?</td><td data-label="Твой ответ"><textarea rows="2" data-store="quiz-2" aria-label="Ты больше болтаешь во время игры или молча концентрируешься?" placeholder="Твой ответ…"></textarea></td></tr><tr><td data-label="Вопрос" class="lead">Готова показывать лицо? (да / нет / позже)</td><td data-label="Твой ответ"><textarea rows="2" data-store="quiz-3" aria-label="Готова показывать лицо? (да / нет / позже)" placeholder="Твой ответ…"></textarea></td></tr><tr><td data-label="Вопрос" class="lead">Если нет, готова к голосу без лица?</td><td data-label="Твой ответ"><textarea rows="2" data-store="quiz-4" aria-label="Если нет, готова к голосу без лица?" placeholder="Твой ответ…"></textarea></td></tr><tr><td data-label="Вопрос" class="lead">Что тебе самой нравится смотреть у других стримеров?</td><td data-label="Твой ответ"><textarea rows="2" data-store="quiz-5" aria-label="Что тебе самой нравится смотреть у других стримеров?" placeholder="Твой ответ…"></textarea></td></tr><tr><td data-label="Вопрос" class="lead">Чего на стриме ты точно не хочешь (мат, токсичность, споры, позднее время)?</td><td data-label="Твой ответ"><textarea rows="2" data-store="quiz-6" aria-label="Чего на стриме ты точно не хочешь (мат, токсичность, споры, позднее время)?" placeholder="Твой ответ…"></textarea></td></tr><tr><td data-label="Вопрос" class="lead">В какие часы реально свободна (будни / выходные)?</td><td data-label="Твой ответ"><textarea rows="2" data-store="quiz-7" aria-label="В какие часы реально свободна (будни / выходные)?" placeholder="Твой ответ…"></textarea></td></tr><tr><td data-label="Вопрос" class="lead">Зачем тебе стримы, кроме денег? (общение, игра с друзьями, выйти на турниры)</td><td data-label="Твой ответ"><textarea rows="2" data-store="quiz-8" aria-label="Зачем тебе стримы, кроме денег? (общение, игра с друзьями, выйти на турниры)" placeholder="Твой ответ…"></textarea></td></tr><tr><td data-label="Вопрос" class="lead">Какая цифра дохода через год сделает тебя довольной?</td><td data-label="Твой ответ"><textarea rows="2" data-store="quiz-9" aria-label="Какая цифра дохода через год сделает тебя довольной?" placeholder="Твой ответ…"></textarea></td></tr></tbody></table></div><div class="quiz-actions"><button class="btn" type="button" id="copyQuiz">Скопировать ответы</button><span class="saved" id="quizSaved">Ответы сохраняются в этом браузере</span></div>
+<p>Лицо показывать не обязательно. Голос и характер на мобильных стримах работают и без камеры. Камеру можно добавить позже, когда будет понятно, что тебе это комфортно.</p>
+<h3>Четыре реальных типа стримеров PUBG Mobile</h3>
+<div class="tbl "><table><thead><tr><th>Тип</th><th>Кому подходит</th><th>Как растёт</th><th>Сложность на старте</th></tr></thead><tbody><tr><td data-label="Тип" class="lead"><strong>Скилловый игрок</strong></td><td data-label="Кому подходит">Высокий ранг, сильный аим</td><td data-label="Как растёт">Клипы с вайпами и клатчами, обучающие шортсы (настройки, чувствительность, раскладка)</td><td data-label="Сложность на старте">Нужен реальный уровень: зрители сравнивают с топами</td></tr><tr><td data-label="Тип" class="lead"><strong>Общительный «друг в лобби»</strong></td><td data-label="Кому подходит">Любит болтать, игра средняя</td><td data-label="Как растёт">Чат, постоянные зрители, игра с подписчиками в кастомках</td><td data-label="Сложность на старте">Самый реальный путь к донатам: люди донатят тем, с кем общаются</td></tr><tr><td data-label="Тип" class="lead"><strong>Юмор и реакции</strong></td><td data-label="Кому подходит">Смешные эмоции, ирония</td><td data-label="Как растёт">Шортсы с реакциями и провалами расходятся лучше скилла</td><td data-label="Сложность на старте">Нужны регулярные клипы, иначе не растёт</td></tr><tr><td data-label="Тип" class="lead"><strong>Обучающий / разборы</strong></td><td data-label="Кому подходит">Знает механику, терпелива</td><td data-label="Как растёт">Гайды по картам, оружию, обновлениям; поиск YouTube приводит зрителей годами</td><td data-label="Сложность на старте">Медленный старт, но стабильный рост</td></tr></tbody></table></div>
+<p><em><span class="pill pill-a">допущение</span></em> Для девушки, которая стримит на русском в Узбекистане, обычно лучше всего работает смесь «друга в лобби» и юмора. Но реши по анкете: если тебе скучно болтать, этот стиль тебя быстро выжжет.</p>
+<p>После анкеты сохрани ответы в файлах проекта, и мы подстроим план.</p>
+</div></section>
+<section class="sec" id="s2"><div class="sec-head"><span class="sec-num">2</span><h2>Выбор платформы</h2></div><div class="paper">
+<p><strong>Начинай с YouTube.</strong> Он работает в Узбекистане без VPN, на нём уже сидят узбекские PUBG-стримеры и их зрители, и записи стримов и шортсы находятся через поиск месяцами. Деньги на старте идут не от YouTube, а через донат-сервис (раздел 3).</p>
+<h3>Сравнение (на 4 декабря 2026)</h3>
+<div class="tbl wide"><table><thead><tr><th>Платформа</th><th>Работает в УЗ</th><th>Стрим с iPhone без ПК</th><th>Порог входа</th><th>Как зарабатывать</th><th>Выплаты резиденту УЗ</th><th>Находимость малого канала</th></tr></thead><tbody><tr><td data-label="Платформа" class="lead"><strong><a href="https://support.google.com/youtube/answer/2474026" target="_blank" rel="noopener">YouTube</a></strong></td><td data-label="Работает в УЗ">Да</td><td data-label="Стрим с iPhone без ПК">Да: через PRISM / стрим-ключ; в своём приложении YouTube — с 50 подписчиков</td><td data-label="Порог входа">Подтверждённый канал, 16+, ожидание до 24 ч</td><td data-label="Как зарабатывать">Партнёрка (реклама, Super Chat, спонсорство) — <strong>недоступна в УЗ</strong>; донаты через внешний сервис</td><td data-label="Выплаты резиденту УЗ">Монетизации нет (<a href="https://www.gazeta.uz/en/2026/09/23/youtube/" target="_blank" rel="noopener">Gazeta.uz, 23.09.2026</a>); донат-сервисы — да</td><td data-label="Находимость малого канала">Средняя: поиск, рекомендации, шортсы</td></tr><tr><td data-label="Платформа" class="lead"><strong>Twitch</strong></td><td data-label="Работает в УЗ">Да</td><td data-label="Стрим с iPhone без ПК">Да, через приложение Twitch</td><td data-label="Порог входа">Без порога; Affiliate — 50 фолловеров, 7 дней, 8 ч эфира, в среднем 3 зрителя <em><span class="pill pill-c">проверь</span></em></td><td data-label="Как зарабатывать">Подписки, Bits</td><td data-label="Выплаты резиденту УЗ"><strong>Не подтверждено</strong>: справка Twitch не открылась <em><span class="pill pill-c">проверь</span></em></td><td data-label="Находимость малого канала">Низкая: каталог сортирован по зрителям, новичок внизу</td></tr><tr><td data-label="Платформа" class="lead"><strong>TikTok LIVE</strong></td><td data-label="Работает в УЗ"><strong>Нет — заблокирован с 2021</strong> (<a href="https://cronos.asia/news/tiktok-biznes-2026/" target="_blank" rel="noopener">Cronos, 30.10.2026</a>)</td><td data-label="Стрим с iPhone без ПК">Да</td><td data-label="Порог входа">Обычно 1000 подписчиков и 18+ <em><span class="pill pill-c">проверь</span></em></td><td data-label="Как зарабатывать">Подарки</td><td data-label="Выплаты резиденту УЗ">Неприменимо</td><td data-label="Находимость малого канала">Высокая, но местная аудитория без VPN не смотрит</td></tr><tr><td data-label="Платформа" class="lead"><strong>Kick</strong></td><td data-label="Работает в УЗ">Да</td><td data-label="Стрим с iPhone без ПК">Да</td><td data-label="Порог входа">Без порога</td><td data-label="Как зарабатывать">Подписки, программа поддержки</td><td data-label="Выплаты резиденту УЗ"><strong>Нет</strong>: выплаты только через Stripe (<a href="https://help.kick.com/en/articles/15159725-kick-payout-schedule-thresholds-and-methods" target="_blank" rel="noopener">Kick, 29.10.2026</a>), а Узбекистана нет в <a href="https://stripe.com/global" target="_blank" rel="noopener">списке Stripe</a></td><td data-label="Находимость малого канала">Низкая для русскоязычного PUBG Mobile</td></tr><tr><td data-label="Платформа" class="lead"><strong>VK Видео Live</strong></td><td data-label="Работает в УЗ">Да <em><span class="pill pill-c">проверь</span></em></td><td data-label="Стрим с iPhone без ПК">Да, через приложение</td><td data-label="Порог входа">Нет данных</td><td data-label="Как зарабатывать">Донаты, программа VK</td><td data-label="Выплаты резиденту УЗ">Ориентировано на РФ; выплаты в УЗ не подтверждены <em><span class="pill pill-c">проверь</span></em></td><td data-label="Находимость малого канала">Средняя для аудитории из России</td></tr></tbody></table></div>
+<h3>Почему YouTube, а не другие</h3>
+<ul><li>TikTok отпадает, пока он заблокирован: твоя первая аудитория (Узбекистан) его без VPN не видит.</li><li>Kick не сможет тебе заплатить без поддержки Stripe.</li><li>Twitch технически возможен, но малые каналы там почти не находят, а выплаты в Узбекистан не удалось подтвердить.</li><li>На YouTube не нужен порог подписчиков, если стримить через приложение со стрим-ключом. А когда монетизацию YouTube в Узбекистане запустят (переговоры на высшем уровне идут с сентября 2026, срока нет — <a href="https://uz.kursiv.media/en/2026-09-23/youtube-monetisation-uzbekistan-google/" target="_blank" rel="noopener">Kursiv, 23.09.2026</a>), у тебя уже будет канал.</li></ul>
+<h3>Поэтапный план других платформ</h3>
+<div class="tbl "><table><thead><tr><th>Этап</th><th>Когда (триггер)</th><th>Что делать</th><th>Как</th></tr></thead><tbody><tr><td data-label="Этап" class="lead">0</td><td data-label="Когда (триггер)">Сразу</td><td data-label="Что делать">Только YouTube</td><td data-label="Как">Стримы + 2–3 шортса в неделю из своих же стримов</td></tr><tr><td data-label="Этап" class="lead">1</td><td data-label="Когда (триггер)">Фаза 2 (около 1–2 месяцев регулярных стримов)</td><td data-label="Что делать">Клипы в Instagram Reels и Telegram-канал</td><td data-label="Как">Тот же вертикальный клип, без мультистрима</td></tr><tr><td data-label="Этап" class="lead">2</td><td data-label="Когда (триггер)">Стабильно 10+ зрителей в среднем 4 недели подряд</td><td data-label="Что делать">Пробовать VK Видео Live или Twitch для аудитории из России и СНГ</td><td data-label="Как">Сначала только клипы. Одновременный стрим — когда будет ПК (раздел 6), с телефона это перегрев и лишняя нагрузка</td></tr><tr><td data-label="Этап" class="lead">3</td><td data-label="Когда (триггер)">Если TikTok разблокируют</td><td data-label="Что делать">TikTok: шортсы, потом LIVE</td><td data-label="Как">Сначала клипы, LIVE — после 1000 подписчиков</td></tr></tbody></table></div>
+<p>Мультистрим (одновременно на несколько платформ) с одного iPhone не советую: он делит внимание к чату и греет телефон. Клипы и шортсы на другие площадки дают больше роста за меньшую цену.</p>
+</div></section>
+<section class="sec" id="s3"><div class="sec-head"><span class="sec-num">3</span><h2>Как получать деньги из Узбекистана</h2></div><div class="paper">
+<p>Главное: на старте твой доход — прямые донаты через узбекский сервис, который принимает Uzcard и Humo и выводит деньги на счёт в местном банке. Платформы (YouTube, Kick, TikTok) тебе сейчас не заплатят. Это самый рискованный раздел, поэтому перед первым выводом денег проверь условия на сайте сервиса сама.</p>
+<h3>Что работает, а что нет</h3>
+<div class="tbl "><table><thead><tr><th>Источник</th><th>Работает для резидента УЗ?</th><th>Как деньги доходят</th><th>Комиссия</th><th>Источник</th></tr></thead><tbody><tr><td data-label="Источник" class="lead"><strong>Tirikchilik.uz</strong> (донаты, сделан с Multicard)</td><td data-label="Работает для резидента УЗ?">Да, узбекский сервис</td><td data-label="Как деньги доходят">На банковский счёт, открытый на автора</td><td data-label="Комиссия">5%; мин. донат 5 000 сум (на янв. 2025)</td><td data-label="Источник"><a href="https://www.spot.uz/ru/2025/01/18/troll-uz/" target="_blank" rel="noopener">Spot, 18.01.2025</a></td></tr><tr><td data-label="Источник" class="lead"><strong>EasyDonation</strong> (edonation.uz)</td><td data-label="Работает для резидента УЗ?">Да, называет себя первой в УЗ платформой донатов для стримов</td><td data-label="Как деньги доходят">Донат с Uzcard/Humo, вывод собранного; детали не опубликованы</td><td data-label="Комиссия">Не указана <em><span class="pill pill-c">проверь</span></em></td><td data-label="Источник"><a href="https://alfocus.uz/project/easydonation" target="_blank" rel="noopener">AL-FOCUS</a></td></tr><tr><td data-label="Источник" class="lead"><strong>Apelsin Donate</strong> (donate.apelsin.uz)</td><td data-label="Работает для резидента УЗ?">Был запущен в 2021 для клиентов Apelsin 16+</td><td data-label="Как деньги доходят">На электронный кошелёк Apelsin</td><td data-label="Комиссия">0,3% с Uzcard, 0% с Humo (на 2021)</td><td data-label="Источник"><a href="https://www.spot.uz/ru/2021/08/13/donation/" target="_blank" rel="noopener">Spot, 13.08.2021</a> — данные старые <em><span class="pill pill-c">проверь, работает ли</span></em></td></tr><tr><td data-label="Источник" class="lead"><strong>DonationAlerts</strong></td><td data-label="Работает для резидента УЗ?">Возможно</td><td data-label="Как деньги доходят">Вывод «на карту банка любой страны», но баланс должен быть в иностранной валюте; задержки до 90 дней при проверке</td><td data-label="Комиссия">Не опубликована в открытом FAQ</td><td data-label="Источник"><a href="https://m.vk.ru/@donationalerts-faq" target="_blank" rel="noopener">FAQ DonationAlerts (2020)</a> — <em><span class="pill pill-c">проверь</span></em></td></tr><tr><td data-label="Источник" class="lead"><strong>YouTube (Super Chat, реклама)</strong></td><td data-label="Работает для резидента УЗ?"><strong>Нет</strong></td><td data-label="Как деньги доходят">—</td><td data-label="Комиссия">—</td><td data-label="Источник"><a href="https://www.gazeta.uz/en/2026/09/23/youtube/" target="_blank" rel="noopener">Gazeta.uz, 23.09.2026</a></td></tr><tr><td data-label="Источник" class="lead"><strong>Kick</strong></td><td data-label="Работает для резидента УЗ?"><strong>Нет</strong> (только Stripe)</td><td data-label="Как деньги доходят">—</td><td data-label="Комиссия">—</td><td data-label="Источник"><a href="https://help.kick.com/en/articles/15159725-kick-payout-schedule-thresholds-and-methods" target="_blank" rel="noopener">Kick, 29.10.2026</a>, <a href="https://stripe.com/global" target="_blank" rel="noopener">Stripe</a></td></tr><tr><td data-label="Источник" class="lead"><strong>Twitch</strong></td><td data-label="Работает для резидента УЗ?">Не подтверждено</td><td data-label="Как деньги доходят">—</td><td data-label="Комиссия">—</td><td data-label="Источник">Справка Twitch не открылась <em><span class="pill pill-c">проверь</span></em></td></tr></tbody></table></div>
+<p><strong>Моя рекомендация:</strong> начни с Tirikchilik.uz. Он уже проверен узбекскими стримерами, комиссия 5%, а деньги приходят на твой счёт в местном банке без конвертации. По словам основателя, «пока что активнее всех используют донаты стримеры» (<a href="https://www.spot.uz/ru/2025/01/18/troll-uz/" target="_blank" rel="noopener">Spot</a>). Для зрителей из России и других стран позже можно добавить второй сервис (DonationAlerts), если он подтвердит вывод для тебя.</p>
+<h3>Как проверить сервис перед подключением</h3>
+<ul><li>Открой сайт сервиса и найди: комиссию, минимальный вывод, срок вывода, в какой банк приходят деньги.</li><li>Проверь, есть ли <strong>алерт на стриме</strong> (оповещение поверх экрана). На iPhone его можно показать через веб-оверлей в PRISM, см. раздел 4.</li><li>Сделай тестовый донат себе на 5–10 тыс. сум и выведи его. Только после этого ставь ссылку в описание.</li><li>Проверь, что на странице доната нет твоего полного имени и номера телефона.</li></ul>
+<h3>Налоги: основы (подтверди у специалиста)</h3>
+<p>По данным на сентябрь 2026, доход от блогинга в Узбекистане — обычный доход, а налоговый комитет называет блогинг предпринимательской деятельностью (<a href="https://oqim.app/ru/blog/platyat-li-blogery-nalogi-2026" target="_blank" rel="noopener">OQIM, 12.09.2026</a>). Варианты:</p>
+<div class="tbl "><table><thead><tr><th>Статус</th><th>Налог</th><th>Соцналог</th><th>Регистрация</th><th>Подходит ли</th></tr></thead><tbody><tr><td data-label="Статус" class="lead">Самозанятый</td><td data-label="Налог">1% с оборота с 1.01.2026 (до 1 млрд сум в год)</td><td data-label="Соцналог">Добровольно; для пенсионного стажа минимум 1 БРВ в год (440 000 сум)</td><td data-label="Регистрация">my.soliq.uz или приложение Soliq</td><td data-label="Подходит ли">Слово «блогер» в списке из 72 видов деятельности нет; ближайший пункт — «Деятельность в социальных сетях» <em><span class="pill pill-c">проверь, подходит ли донат-доход</span></em></td></tr><tr><td data-label="Статус" class="lead">ИП</td><td data-label="Налог">1% с оборота (до 1 млрд сум)</td><td data-label="Соцналог">Обязательно, минимум 1 БРВ в месяц (около 5,28 млн сум в год)</td><td data-label="Регистрация">Через госуслуги</td><td data-label="Подходит ли">Дороже из-за соцналога; нужен, если появятся сотрудники или крупные рекламные договоры</td></tr><tr><td data-label="Статус" class="lead">Без статуса</td><td data-label="Налог">Доход нужно декларировать</td><td data-label="Соцналог">—</td><td data-label="Регистрация">Декларация до 1 апреля следующего года</td><td data-label="Подходит ли">Риск штрафов, не рекомендую при регулярном доходе</td></tr></tbody></table></div>
+<p>Ставки 1% подтверждаются и в <a href="https://www.gazeta.uz/ru/2025/08/11/business/" target="_blank" rel="noopener">Gazeta.uz, 11.08.2025</a>. Другие источники в интернете пишут о 4% и старых лимитах — это правила до 2026 года.</p>
+<p><strong>Что делать:</strong> пока донатов нет, налоговый вопрос не горит. Когда придёт первый регулярный доход (фаза 2–3), запишись на консультацию к бухгалтеру или в налоговую и уточни три вещи: (1) подходит ли самозанятость под донаты со стримов, (2) как оформить доход от зарубежных сервисов, (3) нужно ли маркировать рекламу на стриме («reklama»). Я не налоговый консультант, а правила здесь меняются почти каждый год.</p>
+</div></section>
+<section class="sec" id="s4"><div class="sec-head"><span class="sec-num">4</span><h2>Первый стрим за 0 сумов</h2></div><div class="paper">
+<p>Тебе нужны только iPhone, наушники с микрофоном, Wi‑Fi и бесплатное приложение PRISM Live Studio. Подготовка займёт один вечер, плюс до 24 часов ожидания, пока YouTube включит трансляции.</p>
+<h3>Шаг 1. Канал YouTube (за день до стрима)</h3>
+<ol><li>Создай отдельный Google‑аккаунт для стримов, не личный.</li><li>Создай канал. Название — ник, а не реальное имя.</li><li>Подтверди канал по SMS. Для трансляций нужны подтверждённый канал и возраст 16+ (<a href="https://support.google.com/youtube/answer/2474026" target="_blank" rel="noopener">справка YouTube</a>).</li><li>Включи трансляции в YouTube Studio. Первый раз может понадобиться подождать до 24 часов (<a href="https://support.google.com/youtube/answer/9228390" target="_blank" rel="noopener">справка YouTube</a>).</li></ol>
+<p>Важно: стрим из самого приложения YouTube на телефоне доступен только с 50 подписчиков, а до 1000 подписчиков YouTube может ограничивать число зрителей таких стримов (<a href="https://support.google.com/youtube/answer/9228390" target="_blank" rel="noopener">справка YouTube</a>). Поэтому стримим через PRISM.</p>
+<h3>Шаг 2. PRISM Live Studio</h3>
+<ol><li>Скачай <a href="https://apps.apple.com/app/id1319056339" target="_blank" rel="noopener">PRISM Live Studio</a> из App Store.</li><li>Режим <strong>Screen (ScreenCast)</strong> — он сделан для игровых стримов (<a href="https://guide.prismlive.com/mobile/guides/features/screencast/using-screencast" target="_blank" rel="noopener">гайд PRISM</a>).</li><li>Подключи YouTube: войди через аккаунт YouTube <strong>или</strong> вставь ключ трансляции. Ключ берётся в YouTube Studio → «Создать» → «Начать трансляцию» → «Трансляция» (кодировщик). <em><span class="pill pill-c">проверь</span></em> Если вход через YouTube требует 50 подписчиков, используй ключ: правило 50 подписчиков в справке описано только для мобильного приложения YouTube.</li><li><strong>Включи микрофон до старта</strong>: на iPhone его нельзя включить в PRISM, если переключатель микрофона выключен в системном окне записи (<a href="https://guide.prismlive.com/mobile/guides/features/screencast/using-screencast" target="_blank" rel="noopener">гайд PRISM</a>).</li></ol>
+<h3>Шаг 3. Настройки качества</h3>
+<div class="tbl "><table><thead><tr><th>Параметр</th><th>Для старта</th><th>Когда всё стабильно</th></tr></thead><tbody><tr><td data-label="Параметр" class="lead">Разрешение</td><td data-label="Для старта">720p</td><td data-label="Когда всё стабильно">1080p (iPhone 12 и новее поддерживают)</td></tr><tr><td data-label="Параметр" class="lead">Частота кадров</td><td data-label="Для старта">30 fps</td><td data-label="Когда всё стабильно">60 fps, если телефон не греется</td></tr><tr><td data-label="Параметр" class="lead">Битрейт</td><td data-label="Для старта">3 000–4 000 кбит/с</td><td data-label="Когда всё стабильно">4 500–6 000 кбит/с</td></tr><tr><td data-label="Параметр" class="lead">Ориентация</td><td data-label="Для старта">Горизонтальная 16:9</td><td data-label="Когда всё стабильно">—</td></tr><tr><td data-label="Параметр" class="lead">Графика в PUBG Mobile</td><td data-label="Для старта">«Сбалансированная», частота кадров «Высокая»</td><td data-label="Когда всё стабильно">Повышай по одному шагу</td></tr></tbody></table></div>
+<p><em><span class="pill pill-a">допущение</span></em> Цифры битрейта — типичные для 720p/1080p на YouTube. Ограничивает не 100–200 Мбит/с входящей скорости, а скорость отдачи: проверь её в Speedtest. Нужно хотя бы в 2 раза больше битрейта, то есть от 10 Мбит/с отдачи. Сиди рядом с роутером, на сети 5 ГГц.</p>
+<h3>Шаг 4. Тишина на телефоне</h3>
+<ul><li><strong>Фокусирование → новый режим «Стрим»</strong>: никаких уведомлений, никаких звонков, кроме избранных (если нужно, оставь одного человека для экстренных случаев).</li><li>Включи <strong>Авиарежим, затем вручную включи Wi‑Fi</strong>. Так не придут ни звонки, ни SMS с кодами.</li><li>Выключи всплывающие уведомления Telegram и банков.</li><li>В PUBG Mobile отключи голосовой чат с незнакомыми, если не хочешь, чтобы их голоса шли в эфир.</li></ul>
+<h3>Шаг 5. Перегрев и батарея</h3>
+<ul><li>Сними чехол на время стрима.</li><li>Не играй под одеялом и на коленях. Лучше подставка или держатель, где задняя крышка обдувается.</li><li>Начинай стрим с батареей 100%. <em><span class="pill pill-a">допущение</span></em> Игра плюс стрим разряжают батарею быстро. Если стримишь 2 часа, подключи зарядку, но учти: зарядка во время игры добавляет нагрев.</li><li>Если на экране появится предупреждение о температуре или игра начнёт тормозить, снизь графику и fps. Первым делом — fps.</li><li>Если перегрев становится постоянной проблемой, это повод для первой покупки (раздел 6).</li></ul>
+<h3>Шаг 6. Приватный тест</h3>
+<ol><li>В YouTube Studio сделай трансляцию с доступом <strong>«Ограниченный доступ»</strong> (unlisted) или <strong>«Частный»</strong>.</li><li>Сыграй один матч, 15–20 минут, разговаривая так, как будто зрители есть.</li><li>Посмотри запись с другого устройства. Проверь: слышно ли тебя, не громче ли игра голоса, не видно ли уведомлений, нет ли рывков.</li><li>Если всё хорошо, повтори тест на 45 минут, чтобы проверить нагрев. После этого — первый публичный стрим.</li></ol>
+<h3>Чек‑лист перед каждым стримом</h3>
+<ul class="checklist"><li><label><input type="checkbox" data-check="cl1-0"><span>Батарея 100%, чехол снят</span></label></li><li><label><input type="checkbox" data-check="cl1-1"><span>Режим «Стрим» + Авиарежим с Wi‑Fi</span></label></li><li><label><input type="checkbox" data-check="cl1-2"><span>Микрофон в PRISM включён, наушники подключены</span></label></li><li><label><input type="checkbox" data-check="cl1-3"><span>Название и превью стрима готовы</span></label></li><li><label><input type="checkbox" data-check="cl1-4"><span>Ссылка на донаты в описании и закреплённом комментарии</span></label></li><li><label><input type="checkbox" data-check="cl1-5"><span>В кадре нет ничего, что выдаёт, где ты</span></label></li><li><label><input type="checkbox" data-check="cl1-6"><span>Вода рядом, время окончания решено заранее</span></label></li></ul><button class="linkbtn reset-check" type="button" data-reset="cl1">Снять все галочки</button>
+</div></section>
+<section class="sec" id="s5"><div class="sec-head"><span class="sec-num">5</span><h2>Дорожная карта по фазам</h2></div><div class="paper">
+<p>Рост стримера медленный, и это норма. У большинства начинающих первые месяцы стримы смотрят 0–5 человек, и многие бросают именно тогда <em><span class="pill pill-a">допущение: это известная закономерность, но проверенной статистики для УЗ я не нашёл</span></em>. Цели ниже — мои стартовые ориентиры для 1–2 часов в день. Через 4 недели реальных данных мы их поправим.</p>
+<p>Переходим в следующую фазу, только когда выполнены <strong>все</strong> критерии выхода, а не по календарю.</p>
+<h3>Фаза 1. Старт (примерно 4–6 недель)</h3>
+<p><strong>Цель:</strong> научиться стримить спокойно и регулярно. Зрители — приятный бонус, не цель.</p>
+<p><strong>Вход:</strong> приватный тест пройден, модерация настроена (раздел 8).</p>
+<p><strong>Выход (все пункты):</strong></p>
+<ul><li>20 стримов или 30 часов эфира</li><li>4 недели подряд без пропусков по расписанию</li><li>В среднем 2–3 зрителя одновременно (не считая мужа и подруг)</li><li>50 подписчиков</li><li>Донат-ссылка работает, тестовый вывод прошёл</li></ul>
+<p><strong>Неделя (6–8 часов всего):</strong></p>
+<div class="tbl "><table><thead><tr><th>День</th><th>Что</th></tr></thead><tbody><tr><td data-label="День" class="lead">4 будних вечера</td><td data-label="Что">Стрим 1–1,5 часа в одно и то же время</td></tr><tr><td data-label="День" class="lead">1 день выходных</td><td data-label="Что">Стрим 2 часа</td></tr><tr><td data-label="День" class="lead">1 день</td><td data-label="Что">30–40 мин: 2 шортса из лучших моментов + 10 мин недельного разбора</td></tr><tr><td data-label="День" class="lead">1 день</td><td data-label="Что">Выходной от всего</td></tr></tbody></table></div>
+<p><strong>Что записывать каждую неделю</strong> (из YouTube Studio → Аналитика): число стримов, часы, среднее и пиковое число зрителей, новые подписчики, донаты, просмотры шортсов, и одна фраза: что было приятно и что нет. Приноси эти цифры на еженедельный разбор.</p>
+<p><strong>Частые ошибки:</strong></p>
+<ul><li>Молчать, когда в чате никого. Говори вслух: что делаешь и почему. Зашедший зритель уходит за секунды, если тишина.</li><li>Менять время стрима каждый день.</li><li>Сравнивать себя с большими каналами.</li><li>Покупать оборудование заранее.</li></ul>
+<h3>Фаза 2. Первые зрители (примерно 2–4 месяца)</h3>
+<p><strong>Цель:</strong> постоянные зрители, которые знают твоё расписание, и первые донаты.</p>
+<p><strong>Вход:</strong> все критерии выхода из фазы 1.</p>
+<p><strong>Выход (все пункты):</strong></p>
+<ul><li>В среднем 8–10 зрителей одновременно 4 недели подряд</li><li>250 подписчиков</li><li>Первый донат от незнакомого человека</li><li>5+ постоянных зрителей, которых ты знаешь по нику</li><li>10+ шортсов в месяц, хотя бы один набрал 1000+ просмотров</li></ul>
+<p><strong>Неделя (7–9 часов):</strong> то же расписание, плюс 3 шортса вместо 2, один пост в Telegram-канале перед каждым стримом и один «стрим с зрителями» в неделю (кастомка или сквад с подписчиками).</p>
+<p><strong>Что отслеживать дополнительно:</strong> откуда приходят зрители (Аналитика → Источники трафика), сколько в среднем смотрят стрим, какие шортсы привели подписчиков.</p>
+<p><strong>Частые ошибки:</strong></p>
+<ul><li>Просить донаты слишком часто. Достаточно ссылки в описании и искреннего «спасибо» по имени, когда донат пришёл.</li><li>Не выпускать шортсы. Для малого канала они — главный источник новых людей.</li><li>Удлинять стримы вместо того, чтобы делать их интереснее.</li></ul>
+<h3>Фазы 3–4 (набросок, пересмотрим по данным)</h3>
+<div class="tbl "><table><thead><tr><th>Фаза</th><th>Цель</th><th>Критерии выхода (предварительно)</th><th>Новое в рутине</th></tr></thead><tbody><tr><td data-label="Фаза" class="lead">3. Сообщество (~4–9 мес.)</td><td data-label="Цель">Своё маленькое сообщество и регулярные донаты</td><td data-label="Критерии выхода (предварительно)">В среднем 20 зрителей; 1000 подписчиков; донаты 3 месяца подряд</td><td data-label="Новое в рутине">Коллаборации, турниры, активный Telegram</td></tr><tr><td data-label="Фаза" class="lead">4. Доход (9+ мес.)</td><td data-label="Цель">Стабильный доход, который оплачивает рост</td><td data-label="Критерии выхода (предварительно)">Доход покрывает апгрейды; первая реклама/спонсор; налоговый статус оформлен</td><td data-label="Новое в рутине">Вторая платформа, ПК, модераторы из сообщества</td></tr></tbody></table></div>
+<p>Реалистично: дойти до фазы 3 за год при 1–2 часах в день — хороший результат. Если получится быстрее, замечательно, но план на это не рассчитан. <em><span class="pill pill-a">допущение</span></em></p>
+<h3>Что для этого нужно</h3>
+<p>Большие цифры (сотни зрителей, доход как зарплата) не входят в этот план. Чтобы туда прийти, обычно нужно всё сразу: 4–6 часов контента в день (стримы плюс монтаж), ежедневные шортсы, известность среди других стримеров, несколько вирусных клипов, ПК-сетап и везение. А в Узбекистане ещё и запуск монетизации YouTube. Это уже работа на полную ставку, и решать об этом стоит не раньше фазы 4.</p>
+</div></section>
+<section class="sec" id="s6"><div class="sec-head"><span class="sec-num">6</span><h2>Лестница апгрейдов</h2></div><div class="paper">
+<p>Правило простое: покупка только тогда, когда достигнут рубеж <strong>и</strong> есть конкретная проблема, которую она решает. До первого донат-дохода всего не больше ~$50. Нет проблемы — нет покупки.</p>
+<p>Цены приблизительные и не проверены по текущим объявлениям (страницы Uzum и OLX не открылись) <em><span class="pill pill-c">проверь перед покупкой</span></em>. Пересчёт по официальному курсу ЦБ 12 021,82 сум за $1 на 2 декабря 2026 (<a href="https://www.spot.uz/oz/2026/12/01/dollar-pasaydi/" target="_blank" rel="noopener">Spot</a>). Где смотреть: Uzum Market, OLX.uz (б/у), Texnomart, Mediapark, рынок Малика.</p>
+<div class="tbl "><table><thead><tr><th>#</th><th>Покупка</th><th>Когда (рубеж)</th><th>Какую проблему решает</th><th>Примерная цена</th></tr></thead><tbody><tr><td data-label="#" class="lead">1</td><td data-label="Покупка">Кулер для телефона (магнитный, с элементом Пельтье)</td><td data-label="Когда (рубеж)">Фаза 1, если телефон греется или тормозит в 2+ стримах из 5</td><td data-label="Какую проблему решает">Перегрев, падение fps</td><td data-label="Примерная цена">~$10–25 (≈120–300 тыс. сум)</td></tr><tr><td data-label="#" class="lead">2</td><td data-label="Покупка">Подставка / держатель</td><td data-label="Когда (рубеж)">Если устают руки или нужен обдув</td><td data-label="Какую проблему решает">Удобство, охлаждение</td><td data-label="Примерная цена">~$5–10 (≈60–120 тыс. сум)</td></tr><tr><td data-label="#" class="lead">3</td><td data-label="Покупка">Петличный микрофон USB-C</td><td data-label="Когда (рубеж)">Фаза 2, если зрители пишут, что тебя плохо слышно, или на записи голос глухой</td><td data-label="Какую проблему решает">Качество звука</td><td data-label="Примерная цена">~$15–40 (≈180–480 тыс. сум)</td></tr><tr><td data-label="#" class="lead" data-empty="1"></td><td data-label="Покупка"><strong>Итого до дохода</strong></td><td data-label="Когда (рубеж)" data-empty="1"></td><td data-label="Какую проблему решает" data-empty="1"></td><td data-label="Примерная цена"><strong>до ~$50</strong></td></tr><tr><td data-label="#" class="lead">4</td><td data-label="Покупка">Второе устройство для чата (старый телефон/планшет)</td><td data-label="Когда (рубеж)">Фаза 2–3, если не успеваешь читать чат</td><td data-label="Какую проблему решает">Чат перед глазами</td><td data-label="Примерная цена">0 сум, если есть дома</td></tr><tr><td data-label="#" class="lead">5</td><td data-label="Покупка">Камера для лица + свет</td><td data-label="Когда (рубеж)">Только если ты сама хочешь фейскам, после первого дохода</td><td data-label="Какую проблему решает">В PRISM на iPhone фронталка поверх игры недоступна (только Android, <a href="https://guide.prismlive.com/mobile/guides/features/screencast/using-screencast" target="_blank" rel="noopener">гайд PRISM</a>), поэтому лицо в кадре реально только с ПК</td><td data-label="Примерная цена">Веб-камера ~$30–60 + кольцевая лампа ~$10–25</td></tr><tr><td data-label="#" class="lead">6</td><td data-label="Покупка">ПК/ноутбук + карта захвата</td><td data-label="Когда (рубеж)">Фаза 4: доход стабилен и тебе не хватает оверлеев, фейскама или мультистрима</td><td data-label="Какую проблему решает">Оверлеи, алерты, камера, несколько платформ, телефон не кодирует видео</td><td data-label="Примерная цена">Карта захвата ~$100–200; ПК для OBS сильно зависит от конфигурации, оценим отдельно</td></tr></tbody></table></div>
+<p>Чего <strong>не</strong> покупать сейчас: напальчники и триггеры (они не приводят зрителей), дорогой микрофон, студийный свет без камеры, новый телефон. iPhone 15 Pro Max уже один из лучших телефонов для PUBG Mobile.</p>
+</div></section>
+<section class="sec" id="s7"><div class="sec-head"><span class="sec-num">7</span><h2>Рост</h2></div><div class="paper">
+<p>Новые люди чаще находят тебя через короткие видео, а остаются из-за стримов и сообщества. Делай оба шага.</p>
+<h3>Клипы и шортсы</h3>
+<ul><li>Источник — запись твоего же стрима. Во время эфира записывай время смешных и крутых моментов (или проси модератора).</li><li>Монтаж на iPhone: CapCut или встроенный редактор YouTube Shorts. Вертикаль, 15–45 секунд, субтитры крупно.</li><li>Первые 2 секунды — самое интересное (выстрел, реакция, вопрос), а не заставка.</li><li>Один клип → YouTube Shorts + Instagram Reels + Telegram. TikTok — если его разблокируют (раздел 2).</li><li>Идеи: «сквад из чата», провалы, совет за 30 секунд, реакция на обновление игры.</li></ul>
+<h3>Расписание</h3>
+<ul><li>Одно и то же время, одни и те же дни. Например, Пн–Чт 20:30–22:00 и Сб 15:00–17:00 <em><span class="pill pill-a">допущение — подстрой под свои часы</span></em>.</li><li>Расписание — в шапке канала, в описании и в Telegram. Указывай время Ташкента и Москвы (на 2 часа меньше).</li><li>Запланируй стрим в YouTube Studio заранее — подписчики получат напоминание.</li></ul>
+<h3>Названия и превью</h3>
+<ul><li>Формула: <strong>что происходит + почему зайти</strong>. «Играю со зрителями — беру первых 4 в сквад | PUBG Mobile» лучше, чем «Стрим #14».</li><li>В названии слова, которые ищут: PUBG Mobile, пабг мобайл, режим, Узбекистан. Можно добавлять пару слов по-узбекски для местного поиска.</li><li>Превью: 1 яркий кадр из игры + 2–3 крупных слова + одинаковый стиль (цвет, шрифт). Делай в Canva или CapCut, бесплатно. Если не показываешь лицо, сделай свой символ: аватар, скин, цвет.</li><li>Присылай мне названия и превью — разберём.</li></ul>
+<h3>Сообщество</h3>
+<ul><li><strong>Telegram-канал</strong> — самый важный канал связи в Узбекистане <em><span class="pill pill-a">допущение</span></em>. Заведи на фазе 1, анонсы и клипы туда. Чат к каналу — на фазе 2, с модератором. Канал должен быть с отдельного аккаунта, без твоего номера телефона в профиле.</li><li><strong>Discord</strong> — позже, когда появятся зрители из России и нужен голосовой чат для игры со зрителями. <em><span class="pill pill-c">проверь доступность Discord для своих зрителей</span></em></li><li>Знай постоянных зрителей по нику и здоровайся с ними. На малом канале это главное преимущество.</li></ul>
+<h3>Коллаборации</h3>
+<ul><li>Начинай с стримеров твоего уровня (± в 2 раза по зрителям). Найди 5–10 русскоязычных или узбекских PUBG Mobile-стримеров через поиск YouTube, посмотри их стримы, пообщайся в чате.</li><li>Формат: совместный сквад, стримите одновременно каждый со своего канала и ссылаетесь друг на друга.</li><li>Фаза 3, не раньше: на фазе 1 тебе самой нужно раскачаться.</li></ul>
+<h3>Турниры</h3>
+<ul><li>Следи за локальными турнирами и кастомками в Telegram-каналах узбекского PUBG Mobile-комьюнити и во внутриигровых событиях. <em><span class="pill pill-c">проверь: актуальный список турниров в УЗ я не собирал</span></em></li><li>Участие в турнире на стриме — готовый контент, а своя кастомка для зрителей — лучший повод для донатов и подписок.</li><li>Правило: никаких читов, скриптов и заказных бустов — это бан аккаунта и конец репутации. И никогда не покупай зрителей, подписчиков или ботов: YouTube их отличает, а цифры перестают показывать правду.</li></ul>
+</div></section>
+<section class="sec" id="s8"><div class="sec-head"><span class="sec-num">8</span><h2>Безопасность и силы</h2></div><div class="paper">
+<p>Настрой модерацию до первого стрима, а не после первой гадости в чате. Это 15 минут, и они сильно снижают стресс.</p>
+<h3>Модерация чата (YouTube Studio → Настройки → Сообщество)</h3>
+<ul><li><strong>Запрещённые слова.</strong> Добавь оскорбления, мат на русском и узбекском, слова про внешность, и свой домашний район, улицу, место работы — на случай если кто-то их узнает.</li><li><strong>Задерживать потенциально неприемлемые сообщения</strong> — включи. Они уйдут на проверку, а не в чат.</li><li><strong>Блокировать ссылки</strong> — включи. Ссылки в чате почти всегда спам или мошенничество.</li><li><strong>Медленный режим</strong> (раз в 10–30 секунд) — включай, если чат начинает токсить.</li><li><strong>Модераторы.</strong> Первым модератором может быть муж или подруга. Позже — постоянный зритель, которому ты доверяешь (через 1–2 месяца знакомства, не раньше).</li><li><strong>Правила чата</strong> — закреплённым сообщением: «Без оскорблений, без политики, без личных вопросов. Нарушение — бан без предупреждения».</li></ul>
+<p>Как реагировать: не спорь с хейтером в эфире. Молча удали, забань, продолжай играть. Внимание — именно то, чего он хочет. Если угрозы или преследование, сохрани скриншоты с ником и временем и пожалуйся через платформу. При реальной угрозе обращайся в милицию (102).</p>
+<h3>Приватность: никогда не показывай</h3>
+<ul><li>Где ты сейчас находишься, и даже намёками: вид из окна, вывески, двор, «я сегодня в Чиланзаре».</li><li>Номер телефона, Telegram с номером, реальные ФИО, место работы.</li><li>Свою карту и QR оплаты с ФИО на экране. Для донатов только ссылка донат-сервиса.</li><li>Уведомления на экране (поэтому «Не беспокоить» — обязательно, раздел 4).</li><li>Время выхода на улицу «прямо сейчас». Про поездки рассказывай после возвращения.</li><li>Ник в игре, по которому тебя могут найти в лобби, если не хочешь, чтобы тебя находили в обычных матчах. Для стримов можно завести отдельный.</li></ul>
+<p>Профили соцсетей стримера держи отдельно от личных. Личный Instagram закрой.</p>
+<h3>Выгорание при работе на полную ставку</h3>
+<p>1–2 часа в день плюс работа — это много. Сигналы, что пора сбавить: ты злишься перед стримом, плохо спишь, игра перестала радовать, цифры просмотров портят настроение на весь день.</p>
+<ul><li><strong>Фиксированные дни, а не каждый день.</strong> 4–5 стримов в неделю лучше, чем 7 через силу.</li><li><strong>Один полный выходной</strong> от стримов и клипов в неделю.</li><li><strong>Жёсткий конец эфира.</strong> Заканчивай вовремя, даже если «ещё одну катку».</li><li><strong>Не смотри статистику во время стрима.</strong> Разбор — раз в неделю (раздел 5).</li><li><strong>Отпуск — это нормально.</strong> Предупреди зрителей заранее: «Неделю отдыхаю, вернусь в понедельник».</li><li>Если два раза подряд недельный разбор показывает, что тебе плохо, сокращаем план. Цифры подождут.</li></ul>
+</div></section>
+<section class="sec" id="s9"><div class="sec-head"><span class="sec-num">9</span><h2>Шпаргалка</h2></div><div class="paper">
+<p><strong>Перед стримом (5 минут):</strong></p>
+<ul class="checklist"><li><label><input type="checkbox" data-check="cl2-0"><span>Батарея 100%, чехол снят, телефон не горячий</span></label></li><li><label><input type="checkbox" data-check="cl2-1"><span>Режим «Стрим» + Авиарежим, Wi‑Fi 5 ГГц включён</span></label></li><li><label><input type="checkbox" data-check="cl2-2"><span>PRISM: Screen, 720p/30 fps, микрофон включён до старта</span></label></li><li><label><input type="checkbox" data-check="cl2-3"><span>Название по формуле «что + почему зайти», превью готово</span></label></li><li><label><input type="checkbox" data-check="cl2-4"><span>Ссылка на донаты в описании</span></label></li><li><label><input type="checkbox" data-check="cl2-5"><span>Анонс в Telegram за 30–60 минут</span></label></li><li><label><input type="checkbox" data-check="cl2-6"><span>В кадре нет ничего, что выдаёт, где ты</span></label></li><li><label><input type="checkbox" data-check="cl2-7"><span>Вода рядом, время конца решено</span></label></li></ul><button class="linkbtn reset-check" type="button" data-reset="cl2">Снять все галочки</button>
+<p><strong>Во время стрима:</strong> говори вслух • здоровайся с каждым новым • записывай время клипов • хейтера молча в бан • статистику не смотри.</p>
+<p><strong>Цели на эту неделю (Фаза 1, неделя 1):</strong></p>
+<div class="tbl goals"><table><thead><tr><th>Цель</th><th>План</th><th>Факт</th></tr></thead><tbody><tr><td data-label="Цель" class="lead">Канал создан и подтверждён, модерация настроена</td><td data-label="План">Да</td><td data-label="Факт"><input type="text" data-store="goal-0" aria-label="Факт: Канал создан и подтверждён, модерация настроена" placeholder="…"></td></tr><tr><td data-label="Цель" class="lead">Приватный тест (15 мин + 45 мин)</td><td data-label="План">2</td><td data-label="Факт"><input type="text" data-store="goal-1" aria-label="Факт: Приватный тест (15 мин + 45 мин)" placeholder="…"></td></tr><tr><td data-label="Цель" class="lead">Публичные стримы</td><td data-label="План">3</td><td data-label="Факт"><input type="text" data-store="goal-2" aria-label="Факт: Публичные стримы" placeholder="…"></td></tr><tr><td data-label="Цель" class="lead">Часы эфира</td><td data-label="План">4</td><td data-label="Факт"><input type="text" data-store="goal-3" aria-label="Факт: Часы эфира" placeholder="…"></td></tr><tr><td data-label="Цель" class="lead">Шортсы</td><td data-label="План">1</td><td data-label="Факт"><input type="text" data-store="goal-4" aria-label="Факт: Шортсы" placeholder="…"></td></tr><tr><td data-label="Цель" class="lead">Донат-сервис подключён, тестовый вывод</td><td data-label="План">Да</td><td data-label="Факт"><input type="text" data-store="goal-5" aria-label="Факт: Донат-сервис подключён, тестовый вывод" placeholder="…"></td></tr><tr><td data-label="Цель" class="lead">Как себя чувствую (1–5)</td><td data-label="План">—</td><td data-label="Факт"><input type="text" data-store="goal-6" aria-label="Факт: Как себя чувствую (1–5)" placeholder="…"></td></tr></tbody></table></div>
+<p>В конце недели принеси столбец «Факт» на разбор.</p>
+</div></section>
+<section class="sec" id="ssrc"><div class="sec-head"><h2>Источники и что не подтверждено</h2></div><div class="paper">
+<p>Все страницы открыты 4 декабря 2026.</p>
+<div class="tbl "><table><thead><tr><th>Источник</th><th>Дата</th><th>Что подтверждает</th></tr></thead><tbody><tr><td data-label="Источник" class="lead"><a href="https://support.google.com/youtube/answer/9228390" target="_blank" rel="noopener">YouTube: трансляции с телефона</a></td><td data-label="Дата">без даты</td><td data-label="Что подтверждает">50 подписчиков для приложения, ограничения до 1000, ожидание до 24 ч</td></tr><tr><td data-label="Источник" class="lead"><a href="https://support.google.com/youtube/answer/2474026" target="_blank" rel="noopener">YouTube: как начать трансляции</a></td><td data-label="Дата">без даты</td><td data-label="Что подтверждает">Подтверждение канала, возраст 16+</td></tr><tr><td data-label="Источник" class="lead"><a href="https://www.gazeta.uz/en/2026/09/23/youtube/" target="_blank" rel="noopener">Gazeta.uz: монетизация YouTube в УЗ</a></td><td data-label="Дата">23.09.2026</td><td data-label="Что подтверждает">YPP в УЗ недоступна</td></tr><tr><td data-label="Источник" class="lead"><a href="https://uz.kursiv.media/en/2026-09-23/youtube-monetisation-uzbekistan-google/" target="_blank" rel="noopener">Kursiv: монетизация YouTube</a></td><td data-label="Дата">23.09.2026</td><td data-label="Что подтверждает">Срока запуска нет</td></tr><tr><td data-label="Источник" class="lead"><a href="https://cronos.asia/news/tiktok-biznes-2026/" target="_blank" rel="noopener">Cronos: TikTok в Центральной Азии</a></td><td data-label="Дата">30.10.2026</td><td data-label="Что подтверждает">TikTok заблокирован в УЗ с 2021</td></tr><tr><td data-label="Источник" class="lead"><a href="https://help.kick.com/en/articles/15159725-kick-payout-schedule-thresholds-and-methods" target="_blank" rel="noopener">Kick: выплаты</a></td><td data-label="Дата">29.10.2026</td><td data-label="Что подтверждает">Выплаты только через Stripe</td></tr><tr><td data-label="Источник" class="lead"><a href="https://stripe.com/global" target="_blank" rel="noopener">Stripe: страны</a></td><td data-label="Дата">без даты</td><td data-label="Что подтверждает">Узбекистана нет в списке</td></tr><tr><td data-label="Источник" class="lead"><a href="https://www.spot.uz/ru/2025/01/18/troll-uz/" target="_blank" rel="noopener">Spot: Troll.uz и Tirikchilik</a></td><td data-label="Дата">18.01.2025</td><td data-label="Что подтверждает">Комиссия 5%, вывод на банковский счёт, стримеры — самые активные</td></tr><tr><td data-label="Источник" class="lead"><a href="https://alfocus.uz/project/easydonation" target="_blank" rel="noopener">AL-FOCUS: EasyDonation</a></td><td data-label="Дата">без даты</td><td data-label="Что подтверждает">Донаты с Uzcard/Humo</td></tr><tr><td data-label="Источник" class="lead"><a href="https://www.spot.uz/ru/2021/08/13/donation/" target="_blank" rel="noopener">Spot: Apelsin Donate</a></td><td data-label="Дата">13.08.2021</td><td data-label="Что подтверждает">Комиссии 0,3%/0% (устаревшее)</td></tr><tr><td data-label="Источник" class="lead"><a href="https://m.vk.ru/@donationalerts-faq" target="_blank" rel="noopener">FAQ DonationAlerts</a></td><td data-label="Дата">20.04.2020</td><td data-label="Что подтверждает">Вывод на карты любой страны (устаревшее)</td></tr><tr><td data-label="Источник" class="lead"><a href="https://oqim.app/ru/blog/platyat-li-blogery-nalogi-2026" target="_blank" rel="noopener">OQIM: налоги блогеров</a></td><td data-label="Дата">12.09.2026</td><td data-label="Что подтверждает">Самозанятые и ИП: 1%, БРВ, декларация (коммерческий источник)</td></tr><tr><td data-label="Источник" class="lead"><a href="https://www.gazeta.uz/ru/2025/08/11/business/" target="_blank" rel="noopener">Gazeta.uz: налог 1% с 2026</a></td><td data-label="Дата">11.08.2025</td><td data-label="Что подтверждает">Ставка 1% для ИП и самозанятых</td></tr><tr><td data-label="Источник" class="lead"><a href="https://guide.prismlive.com/mobile/guides/features/screencast/using-screencast" target="_blank" rel="noopener">Гайд PRISM: ScreenCast</a></td><td data-label="Дата">список на 07.07.2025</td><td data-label="Что подтверждает">1080p на iPhone 12+, микрофон, фронталка только Android</td></tr><tr><td data-label="Источник" class="lead"><a href="https://www.spot.uz/oz/2026/12/01/dollar-pasaydi/" target="_blank" rel="noopener">Spot: курс ЦБ</a></td><td data-label="Дата">01.12.2026</td><td data-label="Что подтверждает">12 021,82 сум/$ с 2 декабря</td></tr></tbody></table></div>
+<p><strong>Не подтверждено и как проверить:</strong></p>
+<ul><li><strong>Выплаты Twitch в УЗ</strong> — справка не открылась. Проверь в панели автора Twitch → Настройки → Выплаты, доступна ли там страна Узбекистан.</li><li><strong>Текущие условия Tirikchilik / EasyDonation</strong> — комиссия, минимум и наличие алерта на стриме. Смотри на самих сайтах (tirikchilik.uz, edonation.uz) и сделай тестовый донат.</li><li><strong>DonationAlerts для резидента УЗ</strong> — открытый FAQ старый. Проверь способы вывода в личном кабинете после регистрации.</li><li><strong>Вход в YouTube через PRISM без 50 подписчиков</strong> — проверишь на приватном тесте. Запасной вариант — стрим-ключ.</li><li><strong>Самозанятость для донатов</strong> — источники расходятся. Уточни у бухгалтера или в колл-центре налоговой (soliq.uz), особенно доход от зарубежных сервисов.</li><li><strong>Цены на оборудование</strong> — ориентировочные. Смотри на Uzum и OLX в момент покупки.</li><li><strong>VK Видео Live и требования TikTok LIVE</strong> — проверим перед этапами 2–3 плана платформ, правила к тому времени могут поменяться.</li></ul>
+</div></section>
+
+  <footer>
+    <p class="bye">Удачных эфиров!</p>
+    <p class="small">Данные проверены на 4 декабря 2026</p>
+  </footer>
+</div>
+<div class="branches-bottom" aria-hidden="true"></div>
+<button class="top" id="toTop" type="button" aria-label="Наверх">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const KEY = "stream-guide-v1";
+  let st = {};
+  try{ st = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+
+  // quiz + weekly goals: autosave
+  document.querySelectorAll("[data-store]").forEach(el => {
+    const k = el.dataset.store;
+    if(st[k]) el.value = st[k];
+    el.addEventListener("input", () => { st[k] = el.value; save(); });
+  });
+  // checklists
+  document.querySelectorAll("[data-check]").forEach(el => {
+    const k = el.dataset.check;
+    el.checked = !!st[k];
+    el.addEventListener("change", () => { st[k] = el.checked; save(); });
+  });
+  document.querySelectorAll("[data-reset]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(`[data-check^="${b.dataset.reset}-"]`).forEach(el => { el.checked = false; delete st[el.dataset.check]; });
+    save(); toast("Галочки сняты — к следующему стриму");
+  }));
+
+  // copy quiz answers
+  const cq = document.getElementById("copyQuiz");
+  if(cq) cq.addEventListener("click", async () => {
+    const rows = [...document.querySelectorAll(".tbl.quiz tbody tr")].map(tr => {
+      const q = tr.querySelector("td.lead").innerText.trim(), a = tr.querySelector("textarea").value.trim();
+      return `${q}\n— ${a || "(нет ответа)"}`;
+    }).join("\n\n");
+    const text = "Анкета стримера\n\n" + rows;
+    try{
+      if(navigator.share && matchMedia("(pointer:coarse)").matches){ await navigator.share({text}); return; }
+      await navigator.clipboard.writeText(text); toast("Ответы скопированы");
+    }catch(e){
+      const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+      try{ document.execCommand("copy"); toast("Ответы скопированы"); }catch(_){ toast("Не получилось скопировать"); }
+      t.remove();
+    }
+  });
+
+  // active chip in the sticky nav
+  const nav = document.querySelector(".nav");
+  const links = new Map([...nav.querySelectorAll("a")].map(a => [a.dataset.nav, a]));
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if(!e.isIntersecting) return;
+      links.forEach(a => a.classList.remove("on"));
+      const a = links.get(e.target.id);
+      if(a){ a.classList.add("on"); nav.scrollTo({left: a.offsetLeft - nav.clientWidth/2 + a.clientWidth/2, behavior:"smooth"}); }
+    });
+  }, {rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll(".sec").forEach(s => io.observe(s));
+
+  const top = document.getElementById("toTop");
+  addEventListener("scroll", () => top.classList.toggle("show", scrollY > 900), {passive:true});
+  top.addEventListener("click", () => scrollTo({top:0}));
+
+  let tt;
+  function toast(m){ const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2400); }
+})();
+</script>
+</body>
+</html>

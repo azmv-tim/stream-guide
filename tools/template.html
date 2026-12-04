@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Руководство юного стримера</title>
+<meta name="description" content="Стриминг PUBG Mobile с iPhone: план от первого стрима до донатов.">
+<meta name="theme-color" content="#7a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Стрим-гайд">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Forum&display=swap" rel="stylesheet">
+<style>
+  /* ===== base = phone ===== */
+  :root{
+    --red:#a3111a; --red-deep:#6e070c; --red-dark:#4a0407; --ink:#3d0a0c; --ink-soft:#7a4440;
+    --gold:#f5d68c; --gold-ink:#9a6b12; --white:#fff; --paper:#fffaf0; --line:#ead9c3;
+    --script:"Great Vibes",cursive; --serif:"Forum",Georgia,serif;
+    --gutter:12px; --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+  body{margin:0;min-height:100dvh;color:var(--white);font-family:var(--serif);font-size:18px;line-height:1.5;
+       background:radial-gradient(ellipse 120% 80% at 50% 30%,#b0141d 0%,var(--red) 35%,var(--red-deep) 100%) fixed,var(--red-deep);
+       overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  button,input,textarea{font:inherit;color:inherit}
+  a{color:inherit}
+
+  .branches-top,.branches-bottom{position:relative;pointer-events:none;height:120px;background:url(img/bg.jpg) repeat-x;background-size:auto 600px}
+  .branches-top{background-position:center top;margin-bottom:-40px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .branches-bottom{background-position:center bottom;margin-top:-10px;height:calc(110px + var(--safe-b));-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+
+  .wrap{position:relative;max-width:820px;margin:0 auto;padding:0 var(--gutter)}
+
+  header{text-align:center;padding:30px 8px 0}
+  .kicker{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:var(--script);font-weight:400;font-size:60px;line-height:1;margin:6px 0 0;text-shadow:0 2px 18px rgba(60,0,0,.45)}
+  .sub{font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 0}
+  .for{font-family:var(--script);font-size:30px;color:var(--gold);margin-top:6px}
+
+  /* sticky section chips */
+  .nav{position:sticky;top:0;z-index:10;margin:22px calc(-1 * var(--gutter)) 0;padding:8px var(--gutter);
+       background:rgba(110,7,12,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+       border-bottom:1px solid rgba(245,214,140,.3);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;
+         border:1px solid rgba(245,214,140,.45);text-decoration:none;font-size:15px;letter-spacing:.04em;white-space:nowrap}
+  .nav a b{font-weight:400;color:var(--gold)}
+  .nav a.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  .nav a.on b{color:var(--ink)}
+
+  /* paper cards */
+  .paper{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 16px;box-shadow:0 12px 30px rgba(40,0,0,.35)}
+  .intro{margin-top:18px}
+  .sec{margin-top:34px}
+  .sec-head{display:flex;align-items:baseline;justify-content:center;gap:10px;text-align:center;margin:0 0 12px;padding:0 6px}
+  .sec-num{font-size:40px;line-height:1;color:var(--gold)}
+  .sec h2{font-family:var(--script);font-weight:400;font-size:42px;line-height:1.05;margin:0;text-shadow:0 2px 12px rgba(60,0,0,.4)}
+  h3{font-weight:400;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:26px 0 10px;
+     padding-top:16px;border-top:1px solid var(--line)}
+  .paper > h3:first-child{margin-top:0;padding-top:0;border-top:0}
+  p{margin:0 0 12px}
+  .paper a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:2px;word-break:break-word}
+  strong{font-weight:400;color:var(--red);}
+  .paper strong{color:#8f0d14;background:linear-gradient(transparent 62%,rgba(245,214,140,.55) 62%)}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin:6px 0}
+  li::marker{color:var(--red)}
+  .pill{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;border-radius:999px;padding:1px 8px;
+        border:1px solid currentColor;vertical-align:1px;white-space:normal}
+  .pill-a{color:#6a5a2a}
+  .pill-c{color:#b0141d}
+
+  .toc{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+  .toc a{display:flex;gap:12px;align-items:center;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);
+         text-decoration:none;color:var(--ink);background:#fff}
+  .toc .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--gold);display:grid;place-items:center;font-size:16px}
+
+  /* tables → cards on the phone */
+  .tbl{margin:6px 0 16px}
+  .tbl table{width:100%;border-collapse:collapse}
+  .tbl thead{display:none}
+  .tbl tr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .tbl td{display:block;padding:3px 0;font-size:16px}
+  .tbl td::before{content:attr(data-label);display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .tbl td.lead{font-size:18px;padding-bottom:6px;border-bottom:1px dashed var(--line);margin-bottom:4px}
+  .tbl td.lead::before{display:none}
+  .tbl td[data-empty]{display:none}
+  .tbl td p{margin:0}
+  textarea,input[type=text]{width:100%;border:1px solid #dcc6ad;border-radius:10px;background:var(--paper);padding:10px 12px;font-size:17px;color:var(--ink);resize:vertical}
+  textarea:focus,input[type=text]:focus{outline:2px solid var(--gold);border-color:var(--gold-ink)}
+  .quiz-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 12px}
+  .saved{font-size:14px;color:var(--ink-soft)}
+  .btn{min-height:46px;border:0;border-radius:999px;padding:10px 20px;background:var(--red);color:#fff;font-size:16px;letter-spacing:.04em;cursor:pointer}
+
+  /* checklists */
+  ul.checklist{list-style:none;padding:0}
+  .checklist li{margin:0;border-bottom:1px solid var(--line)}
+  .checklist label{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;cursor:pointer;min-height:46px}
+  .checklist input{flex:none;appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:1px 0 0;border:1.5px solid var(--red);border-radius:7px;background:#fff;display:grid;place-items:center;cursor:pointer}
+  .checklist input:checked{background:var(--red)}
+  .checklist input:checked::after{content:"✓";color:var(--gold);font-size:16px;line-height:1}
+  .checklist input:checked + span{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(163,17,26,.4)}
+  .linkbtn{background:none;border:0;color:var(--ink-soft);text-decoration:underline;cursor:pointer;font-size:14px;padding:8px 0;margin-bottom:8px}
+
+  footer{text-align:center;margin-top:34px}
+  footer .bye{font-family:var(--script);font-size:40px;margin:0}
+  footer .small{font-size:14px;color:rgba(255,255,255,.7);margin-top:4px}
+  .top{position:fixed;right:14px;bottom:calc(16px + var(--safe-b));z-index:11;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);
+       background:rgba(74,4,7,.85);color:var(--gold);font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:.25s}
+  .top.show{opacity:1;pointer-events:auto}
+  .toast{position:fixed;left:50%;bottom:calc(20px + var(--safe-b));transform:translate(-50%,40px);opacity:0;background:var(--red-dark);
+         border:1px solid var(--gold);padding:12px 20px;border-radius:999px;z-index:20;transition:.3s;font-size:16px;width:max-content;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  /* ===== tablet+ ===== */
+  @media (min-width:700px){
+    :root{--gutter:24px}
+    body{font-size:19px}
+    .branches-top,.branches-bottom{height:190px;background-size:auto 950px}
+    .branches-top{margin-bottom:-60px}
+    h1{font-size:104px} .sub{font-size:20px} .for{font-size:40px}
+    .nav{margin:26px 0 0;border-radius:999px;border:1px solid rgba(245,214,140,.3);top:10px;justify-content:flex-start}
+    .paper{padding:28px 34px}
+    .sec h2{font-size:58px} .sec-num{font-size:52px}
+    .toc{grid-template-columns:1fr 1fr}
+    .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+    .tbl thead{display:table-header-group}
+    .tbl tr{display:table-row;border:0;border-radius:0;padding:0;margin:0;background:none}
+    .tbl th{text-align:left;font-weight:400;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;border-bottom:1px solid var(--line);background:#fbf3e6;vertical-align:bottom}
+    .tbl td{display:table-cell;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+    .tbl tr:last-child td{border-bottom:0}
+    .tbl td::before{display:none}
+    .tbl td.lead{font-size:16px;border-bottom:1px solid var(--line);margin:0}
+    .tbl td[data-empty]{display:table-cell}
+    .tbl.quiz td.lead{width:46%}
+    html{scroll-padding-top:80px}
+    /* very wide tables stay as cards, two per row */
+    .tbl.wide{overflow:visible;border:0;background:none}
+    .tbl.wide thead{display:none}
+    .tbl.wide tbody{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .tbl.wide tr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+    .tbl.wide td{display:block;border:0;padding:3px 0}
+    .tbl.wide td::before{display:block}
+    .tbl.wide td.lead{font-size:19px;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:4px}
+    .tbl.wide td.lead::before{display:none}
+  }
+  @media (min-width:1000px){
+    .branches-top,.branches-bottom{height:240px;background-size:auto 1200px}
+    .branches-top{margin-bottom:-80px}
+  }
+  @media (hover:hover){ .nav a:hover{border-color:var(--gold)} .toc a:hover{border-color:var(--red)} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  @media print{
+    body{background:#fff;color:#000} .branches-top,.branches-bottom,.nav,.top{display:none}
+    .paper{box-shadow:none} .sec h2,h1,.for{color:#8f0d14;text-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="branches-top" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <div class="kicker">PUBG Mobile · стрим с iPhone</div>
+    <h1>Руководство</h1>
+    <p class="sub">юного стримера</p>
+    <div class="for">для любимой жены</div>
+  </header>
+
+  <nav class="nav" aria-label="Разделы">{{NAV}}</nav>
+
+  <div class="paper intro">
+{{INTRO}}
+    <h3>Разделы</h3>
+    <ol class="toc">{{TOC}}</ol>
+  </div>
+
+{{SECTIONS}}
+
+  <footer>
+    <p class="bye">Удачных эфиров!</p>
+    <p class="small">Данные проверены на 4 декабря 2026</p>
+  </footer>
+</div>
+<div class="branches-bottom" aria-hidden="true"></div>
+<button class="top" id="toTop" type="button" aria-label="Наверх">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const KEY = "stream-guide-v1";
+  let st = {};
+  try{ st = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+
+  // quiz + weekly goals: autosave
+  document.querySelectorAll("[data-store]").forEach(el => {
+    const k = el.dataset.store;
+    if(st[k]) el.value = st[k];
+    el.addEventListener("input", () => { st[k] = el.value; save(); });
+  });
+  // checklists
+  document.querySelectorAll("[data-check]").forEach(el => {
+    const k = el.dataset.check;
+    el.checked = !!st[k];
+    el.addEventListener("change", () => { st[k] = el.checked; save(); });
+  });
+  document.querySelectorAll("[data-reset]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(`[data-check^="${b.dataset.reset}-"]`).forEach(el => { el.checked = false; delete st[el.dataset.check]; });
+    save(); toast("Галочки сняты — к следующему стриму");
+  }));
+
+  // copy quiz answers
+  const cq = document.getElementById("copyQuiz");
+  if(cq) cq.addEventListener("click", async () => {
+    const rows = [...document.querySelectorAll(".tbl.quiz tbody tr")].map(tr => {
+      const q = tr.querySelector("td.lead").innerText.trim(), a = tr.querySelector("textarea").value.trim();
+      return `${q}\n— ${a || "(нет ответа)"}`;
+    }).join("\n\n");
+    const text = "Анкета стримера\n\n" + rows;
+    try{
+      if(navigator.share && matchMedia("(pointer:coarse)").matches){ await navigator.share({text}); return; }
+      await navigator.clipboard.writeText(text); toast("Ответы скопированы");
+    }catch(e){
+      const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+      try{ document.execCommand("copy"); toast("Ответы скопированы"); }catch(_){ toast("Не получилось скопировать"); }
+      t.remove();
+    }
+  });
+
+  // active chip in the sticky nav
+  const nav = document.querySelector(".nav");
+  const links = new Map([...nav.querySelectorAll("a")].map(a => [a.dataset.nav, a]));
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if(!e.isIntersecting) return;
+      links.forEach(a => a.classList.remove("on"));
+      const a = links.get(e.target.id);
+      if(a){ a.classList.add("on"); nav.scrollTo({left: a.offsetLeft - nav.clientWidth/2 + a.clientWidth/2, behavior:"smooth"}); }
+    });
+  }, {rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll(".sec").forEach(s => io.observe(s));
+
+  const top = document.getElementById("toTop");
+  addEventListener("scroll", () => top.classList.toggle("show", scrollY > 900), {passive:true});
+  top.addEventListener("click", () => scrollTo({top:0}));
+
+  let tt;
+  function toast(m){ const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2400); }
+})();
+</script>
+</body>
+</html>
