@@ -130,5 +130,5 @@ toc = ''.join(f'<li><a href="#{sid}"><span class="n">{num or "★"}</span><span>
 
 tpl = (ROOT / 'tools' / 'template.html').read_text()
 page = tpl.replace('{{INTRO}}', '\n'.join(intro)).replace('{{SECTIONS}}', '\n'.join(out)).replace('{{NAV}}', nav).replace('{{TOC}}', toc)
-(ROOT / 'index.html').write_text(page)
+(ROOT / 'read.html').write_text(page)
 print('ok', len(page), [s[0] for s in sections])

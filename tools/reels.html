@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Руководство юного стримера</title>
+<meta name="description" content="Стриминг PUBG Mobile с iPhone: план от первого стрима до донатов — карточками.">
+<meta name="theme-color" content="#7a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Стрим-гайд">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="preload" href="img/bg.jpg" as="image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Forum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#a3111a; --red-deep:#6e070c; --red-dark:#4a0407; --ink:#3d0a0c; --ink-soft:#7a4440;
+    --gold:#f5d68c; --white:#fff; --paper:#fffaf0; --line:#ead9c3;
+    --script:"Great Vibes",cursive; --serif:"Forum",Georgia,serif;
+    --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+    --col:100vw;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--red-deep);color:var(--white);font-family:var(--serif);line-height:1.42;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+  button,input,textarea{font:inherit;color:inherit}
+
+  /* the feed: one card = one screen, swipe up */
+  #feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none;margin:0 auto;width:var(--col)}
+  #feed::-webkit-scrollbar{display:none}
+  .slide{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;
+         display:flex;align-items:center;justify-content:center;
+         padding:calc(var(--safe-t) + 15dvh) 22px calc(var(--safe-b) + 13dvh);
+         background:url(img/bg.jpg) center/cover no-repeat,var(--red)}
+  .inner{width:100%;max-width:440px;max-height:100%;overflow:hidden;font-size:19px}
+  .inner > :last-child{margin-bottom:0}
+
+  .chip{display:inline-block;font-size:.66em;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+        border:1px solid rgba(245,214,140,.5);border-radius:999px;padding:3px 10px;margin-bottom:.6em}
+  .lbl{font-family:var(--script);font-size:1.75em;line-height:1.08;margin:0 0 .35em;text-shadow:0 2px 12px rgba(60,0,0,.45)}
+  p{margin:0 0 .7em}
+  strong{font-weight:400;color:var(--gold)}
+  a{color:var(--gold);text-underline-offset:2px;word-break:break-word}
+  ul,ol{margin:0 0 .7em;padding-left:1.2em}
+  li{margin:.3em 0}
+  li::marker{color:var(--gold)}
+  .pill{display:inline-block;font-size:.62em;letter-spacing:.06em;text-transform:uppercase;line-height:1.35;border-radius:999px;padding:1px 7px;border:1px solid currentColor;vertical-align:.12em}
+  .pill-a{color:#f0dca8} .pill-c{color:#ffb4a8}
+
+  /* section cover */
+  .cover .inner{text-align:center;padding:.15em 0 .3em}
+  .c-num{font-size:5.2em;line-height:1;color:var(--gold)}
+  .cover h2{font-family:var(--script);font-weight:400;font-size:2.8em;line-height:1.15;margin:.1em 0 .35em;text-shadow:0 2px 16px rgba(60,0,0,.5)}
+  .c-lead{font-size:1.02em}
+
+  /* hero */
+  .hero .inner{text-align:center;padding:.2em 0}
+  .kicker{font-size:.7em;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-family:var(--script);font-weight:400;font-size:3.3em;line-height:1;margin:.1em 0 0;text-shadow:0 2px 18px rgba(60,0,0,.45)}
+  .hero .sub{font-size:.95em;letter-spacing:.16em;text-transform:uppercase;margin:.2em 0 0}
+  .hero .for{font-family:var(--script);font-size:1.7em;color:var(--gold);margin-top:.15em}
+  .swipe{margin-top:1.6em;font-size:.8em;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  .swipe i{display:block;font-style:normal;font-size:1.8em;color:var(--gold);animation:bob 1.6s infinite ease-in-out}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* table rows as cards */
+  .rowcard{background:var(--paper);color:var(--ink);border-radius:14px;padding:.7em .85em;margin-bottom:.6em;box-shadow:0 8px 22px rgba(40,0,0,.35);font-size:.86em}
+  .rowcard a{color:var(--red)} .rowcard strong{color:var(--red)} .rowcard .pill-a{color:#6a5a2a} .rowcard .pill-c{color:#b0141d}
+  .rc-t{font-size:1.18em;color:var(--red);padding-bottom:.25em;margin-bottom:.3em;border-bottom:1px dashed var(--line)}
+  .f{display:block;padding:.15em 0}
+  .f .k{display:block;font-size:.7em;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+
+  /* quiz, goals, checklists */
+  .q{margin-bottom:.7em}
+  .q label{display:block;font-size:.92em;margin-bottom:.3em}
+  textarea,input[type=text]{width:100%;border:1px solid rgba(245,214,140,.6);border-radius:12px;background:var(--paper);color:var(--ink);padding:.5em .7em;font-size:16px;resize:none}
+  textarea:focus,input[type=text]:focus{outline:2px solid var(--gold)}
+  .goal{display:grid;grid-template-columns:1fr 34%;gap:2px 10px;align-items:center;padding:.4em 0;border-bottom:1px solid rgba(245,214,140,.25);font-size:.86em}
+  .goal .g-t{grid-column:1} .goal .g-p{grid-column:1;font-size:.8em;color:var(--gold)} .goal input{grid-column:2;grid-row:1/3;padding:.35em .5em}
+  ul.checklist{list-style:none;padding:0}
+  .checklist li{margin:0;border-bottom:1px solid rgba(245,214,140,.25)}
+  .checklist label{display:flex;gap:.6em;align-items:flex-start;padding:.42em 0;cursor:pointer}
+  .checklist input{flex:none;appearance:none;-webkit-appearance:none;width:1.2em;height:1.2em;margin:.1em 0 0;border:1.5px solid var(--gold);border-radius:6px;background:transparent;display:grid;place-items:center;cursor:pointer}
+  .checklist input:checked{background:var(--gold)}
+  .checklist input:checked::after{content:"✓";color:var(--red);font-size:.85em;line-height:1}
+  .checklist input:checked + span{opacity:.6;text-decoration:line-through}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:0;border-radius:999px;padding:.4em 1.3em;background:var(--gold);color:var(--red-dark);font-size:17px;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 16px rgba(40,0,0,.35);text-decoration:none}
+  .linkbtn{background:none;border:0;color:rgba(255,255,255,.75);text-decoration:underline;cursor:pointer;font-size:.8em;padding:.5em 0}
+
+  .toc{list-style:none;padding:0;margin:.4em 0 0;display:grid;gap:.4em}
+  .toc button{display:flex;gap:.7em;align-items:center;width:100%;min-height:2.35em;padding:.3em .8em;border-radius:12px;border:1px solid rgba(245,214,140,.45);background:rgba(74,4,7,.45);text-align:left;cursor:pointer;font-size:.88em}
+  .toc .n{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--gold);color:var(--red-dark);display:grid;place-items:center;font-size:.9em}
+
+  /* fixed chrome */
+  .bar{position:fixed;top:0;left:50%;transform:translateX(-50%);width:var(--col);height:calc(var(--safe-t) + 3px);z-index:20;pointer-events:none}
+  .bar i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold);transition:width .3s}
+  .dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b) + 12px);width:min(var(--col),100vw);padding:0 14px;z-index:20;
+        display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+  .dock > *{pointer-events:auto}
+  .pillbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(245,214,140,.7);
+           background:rgba(74,4,7,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--gold);font-size:15px;letter-spacing:.06em;cursor:pointer}
+  .count{font-size:14px;letter-spacing:.08em;color:var(--gold);background:rgba(74,4,7,.82);border:1px solid rgba(245,214,140,.4);border-radius:999px;padding:8px 12px;min-width:74px;text-align:center}
+
+  dialog{border:0;padding:0;margin:auto auto 0;width:min(var(--col),100vw);max-width:100%;max-height:86dvh;border-radius:20px 20px 0 0;
+         background:var(--red);color:var(--white);overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+  dialog::backdrop{background:rgba(30,0,2,.7)}
+  dialog[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
+  @keyframes up{from{transform:translateY(100%)}to{transform:none}}
+  .sheet{padding:18px 18px calc(var(--safe-b) + 18px);font-size:19px}
+  .sheet .toc button{min-height:48px}
+  .sheet h3{font-family:var(--script);font-weight:400;font-size:40px;margin:0 0 6px;text-align:center}
+  .sheet .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .ghost{background:transparent;color:var(--gold);border:1px solid rgba(245,214,140,.6);box-shadow:none}
+  .toast{position:fixed;left:50%;top:calc(var(--safe-t) + 16px);transform:translate(-50%,-30px);opacity:0;background:var(--red-dark);
+         border:1px solid var(--gold);padding:10px 18px;border-radius:999px;z-index:30;transition:.3s;font-size:15px;width:max-content;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  /* desktop / tablet: phone-shaped column in the middle */
+  @media (min-width:700px){
+    :root{--col:min(480px,100vw)}
+    body{background:radial-gradient(ellipse 80% 70% at 50% 40%,#8f0d14,var(--red-deep) 70%,#3d0306)}
+    #feed{box-shadow:0 0 60px rgba(0,0,0,.45)}
+    .hint{position:fixed;right:24px;bottom:24px;font-size:14px;letter-spacing:.06em;color:rgba(255,255,255,.6)}
+  }
+  @media (max-width:699px){ .hint{display:none} }
+  @media (prefers-reduced-motion:reduce){ .swipe i,dialog[open]{animation:none} .bar i{transition:none} }
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+
+<main id="feed" aria-label="Карточки руководства">
+  <section class="slide hero" id="start">
+    <div class="inner">
+      <div class="kicker">PUBG Mobile · стрим с iPhone</div>
+      <h1>Руководство</h1>
+      <p class="sub">юного стримера</p>
+      <div class="for">для любимой жены</div>
+      <div class="swipe"><i>↑</i>листай вверх</div>
+    </div>
+  </section>
+{{INTRO}}
+  <section class="slide" id="toc-slide">
+    <div class="inner">
+      <div class="lbl">Девять шагов</div>
+      <ol class="toc">{{TOC}}</ol>
+    </div>
+  </section>
+{{SECTIONS}}
+  <section class="slide cover" id="end">
+    <div class="inner">
+      <div class="c-num">✦</div>
+      <h2>Удачных эфиров!</h2>
+      <p class="c-lead">Данные проверены на 4 декабря 2026.</p>
+      <p><a class="btn" href="read.html">Читать одной страницей</a></p>
+      <button class="linkbtn" type="button" data-go="start">В начало</button>
+    </div>
+  </section>
+</main>
+
+<div class="dock">
+  <button class="pillbtn" type="button" id="openToc">☰ Разделы</button>
+  <span class="count" id="count">1 / 1</span>
+</div>
+<div class="hint">↑ ↓ — листать</div>
+
+<dialog id="tocDlg" aria-label="Разделы">
+  <div class="sheet">
+    <h3>Разделы</h3>
+    <ol class="toc">{{TOC}}</ol>
+    <div class="row">
+      <button class="btn ghost" type="button" data-go="start">В начало</button>
+      <a class="btn ghost" href="read.html">Одной страницей</a>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const KEY = "stream-guide-v1";
+  let st = {};
+  try{ st = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+  const feed = document.getElementById("feed");
+  const slides = [...feed.querySelectorAll(".slide")];
+  const N = slides.length;
+
+  /* shrink text on a card until it fits its screen */
+  function fit(){
+    slides.forEach(s => {
+      const inner = s.querySelector(".inner");
+      let fs = 19; inner.style.fontSize = fs + "px";
+      while(inner.scrollHeight > inner.clientHeight + 4 && fs > 13){ fs -= 1; inner.style.fontSize = fs + "px"; }
+      inner.style.overflowY = inner.scrollHeight > inner.clientHeight + 4 ? "auto" : "hidden";
+    });
+  }
+  fit();
+  if(document.fonts) document.fonts.ready.then(fit);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fit, 150); });
+
+  /* position, progress, resume */
+  let cur = 0;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){
+      cur = slides.indexOf(e.target);
+      document.getElementById("prog").style.width = ((cur + 1) / N * 100) + "%";
+      document.getElementById("count").textContent = `${cur + 1} / ${N}`;
+      st.pos = cur; save();
+    }
+  }), {root:feed, threshold:.6});
+  slides.forEach(s => io.observe(s));
+  const go = i => slides[Math.max(0, Math.min(N - 1, i))].scrollIntoView({behavior:"smooth"});
+  if(st.pos > 1 && st.pos < N){
+    slides[st.pos].scrollIntoView();
+    toast("Продолжаем с карточки " + (st.pos + 1));
+  }
+
+  /* keyboard */
+  addEventListener("keydown", e => {
+    if(/INPUT|TEXTAREA/.test(document.activeElement.tagName) || document.getElementById("tocDlg").open) return;
+    if(["ArrowDown","PageDown"," "].includes(e.key)){ e.preventDefault(); go(cur + 1); }
+    if(["ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); go(cur - 1); }
+    if(e.key === "Home"){ e.preventDefault(); go(0); }
+  });
+
+  /* table of contents */
+  const dlg = document.getElementById("tocDlg");
+  document.getElementById("openToc").addEventListener("click", () => dlg.showModal());
+  dlg.addEventListener("click", e => { if(e.target === dlg) dlg.close(); });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-go]"); if(!b) return;
+    if(dlg.open) dlg.close();
+    document.getElementById(b.dataset.go).scrollIntoView({behavior:"smooth"});
+  });
+
+  /* quiz, goals, checklists */
+  document.querySelectorAll("[data-store]").forEach(el => {
+    const k = el.dataset.store; if(st[k]) el.value = st[k];
+    el.addEventListener("input", () => { st[k] = el.value; save(); });
+  });
+  document.querySelectorAll("[data-check]").forEach(el => {
+    const k = el.dataset.check; el.checked = !!st[k];
+    el.addEventListener("change", () => { st[k] = el.checked; save(); });
+  });
+  document.querySelectorAll("[data-reset]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(`[data-check^="${b.dataset.reset}-"]`).forEach(el => { el.checked = false; delete st[el.dataset.check]; });
+    save(); toast("Галочки сняты — к следующему стриму");
+  }));
+  document.querySelectorAll("[data-copy-quiz]").forEach(b => b.addEventListener("click", async () => {
+    const text = "Анкета стримера\n\n" + [...document.querySelectorAll(".q")].map(q =>
+      q.querySelector("label").innerText.trim() + "\n— " + (q.querySelector("textarea").value.trim() || "(нет ответа)")).join("\n\n");
+    try{
+      if(navigator.share && matchMedia("(pointer:coarse)").matches){ await navigator.share({text}); return; }
+      await navigator.clipboard.writeText(text); toast("Ответы скопированы");
+    }catch(e){ if(e && e.name !== "AbortError") toast("Не получилось скопировать"); }
+  }));
+
+  let tt;
+  function toast(m){ const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2400); }
+})();
+</script>
+</body>
+</html>
